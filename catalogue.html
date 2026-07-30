@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue des MOOCs — MOOCInnova IA</title>
+<meta name="description" content="Plus de 20 MOOCs professionnels pour intégrer l'intelligence artificielle dans l'éducation et la formation, payants, certifiants et 100% en ligne.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero-cat{ background:radial-gradient(120% 140% at 85% -10%, #163F30 0%, var(--green-900) 55%, #081F17 100%); color:#fff; padding:60px 0 40px; }
+  .hero-cat h1{ color:#fff; font-size:clamp(1.8rem,3.2vw,2.5rem); margin-top:14px; }
+  .hero-cat p.lead{ color:rgba(255,255,255,.75); max-width:640px; margin-top:14px; }
+  .cat-search{ display:flex; gap:10px; margin-top:28px; max-width:640px; }
+  .cat-search input{ flex:1; border:none; border-radius:100px; padding:15px 20px; font-family:var(--body); background:#fff; color:var(--ink); }
+  .cat-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+
+  .filters-bar{ background:var(--paper); border-bottom:1px solid var(--stone-200); position:sticky; top:82px; z-index:40; }
+  .filters-row{ display:flex; gap:10px; overflow-x:auto; padding:16px 0; }
+  .filter-tab{
+    font-family:var(--mono); font-size:.8rem; padding:9px 16px; border-radius:100px;
+    border:1px solid var(--stone-200); color:var(--ink-soft); white-space:nowrap; transition:.2s;
+  }
+  .filter-tab.active, .filter-tab:hover{ background:var(--green-800); color:#fff; border-color:var(--green-800); }
+
+  .cat-layout{ display:grid; grid-template-columns:2.2fr 1fr; gap:36px; align-items:start; }
+  .course-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .course-card{ overflow:hidden; padding:0; }
+  .course-cover{
+    height:110px; background:linear-gradient(135deg, var(--green-700), var(--green-900));
+    display:flex; align-items:center; padding:0 20px; position:relative;
+  }
+  .course-cover span{ font-family:var(--mono); font-size:.72rem; color:var(--gold-300); letter-spacing:.06em; text-transform:uppercase; }
+  .course-body{ padding:20px; }
+  .course-meta-top{ display:flex; justify-content:space-between; align-items:center; }
+  .course-rating{ font-family:var(--mono); font-size:.74rem; color:var(--ink-soft); }
+  .course-body h3{ font-size:1rem; margin-top:12px; line-height:1.3; }
+  .course-body p{ font-size:.85rem; color:var(--ink-soft); margin-top:8px; }
+  .course-meta{ display:flex; gap:8px; font-size:.78rem; color:var(--ink-soft); margin-top:14px; font-family:var(--mono); }
+  .course-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--stone-200); }
+  .course-price{ font-weight:700; color:var(--green-800); font-family:var(--mono); }
+
+  .sidebar{ position:sticky; top:170px; display:flex; flex-direction:column; gap:20px; }
+  .side-card{ padding:26px; }
+  .side-card h4{ font-size:.95rem; margin-bottom:14px; }
+  .side-list li{ display:flex; justify-content:space-between; font-size:.85rem; padding:9px 0; border-bottom:1px solid var(--stone-200); color:var(--ink-soft); }
+  .side-list li span:last-child{ color:var(--green-900); font-weight:600; }
+  .side-list li:last-child{ border-bottom:none; }
+  .cta-side{ background:var(--gold-100); border:1px solid var(--gold-300); }
+
+  @media (max-width: 1080px){ .cat-layout{ grid-template-columns:1fr; } .sidebar{ position:static; } }
+  @media (max-width: 720px){ .course-grid{ grid-template-columns:1fr; } }
+
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .why-card{ padding:24px; }
+  .why-card h4{ font-size:.95rem; margin-bottom:8px; }
+  .why-card p{ font-size:.84rem; color:var(--ink-soft); }
+  @media (max-width: 900px){ .why-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 560px){ .why-grid{ grid-template-columns:1fr; } }
+
+  .cta-final{ background:var(--gold-100); border:1px solid var(--gold-300); border-radius:var(--radius-lg); padding:56px 48px; text-align:center; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; margin-top:26px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="MOOCInnova IA"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="catalogue.html" class="active">Catalogue</a>
+      <a href="contact.html#equipe">Équipe du projet</a>
+      <a href="contact.html">Contact</a>
+      <a href="aide.html">Aide</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-outline-dark btn-sm">Confidentialité · CGU</a>
+      <a href="connexion.html" class="btn btn-gold btn-sm">Se connecter</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero-cat">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--gold-300);">Catalogue MOOCInnova IA</p>
+    <h1>Catalogue des MOOCs MOOCInnova IA</h1>
+    <p class="lead">Explorez notre catalogue de plus de 20 MOOCs professionnels conçus pour accompagner les enseignants et les formateurs dans l'intégration pédagogique, éthique et responsable de l'intelligence artificielle. Toutes les formations sont payantes, certifiantes, accessibles 100 % en ligne et disponibles à votre rythme.</p>
+    <form class="cat-search" onsubmit="event.preventDefault();">
+      <input type="search" placeholder="Rechercher une formation, une compétence ou une thématique…" data-search="#courseGrid">
+      <button type="submit" class="btn btn-gold">Rechercher</button>
+    </form>
+    <div class="cat-badges">
+      <span class="pill">+20 MOOCs disponibles</span>
+      <span class="pill">À votre rythme</span>
+      <span class="pill">Attestation professionnelle</span>
+      <span class="pill">100 % en ligne</span>
+      <span class="pill">Formation payante</span>
+    </div>
+  </div>
+</section>
+
+<div class="filters-bar">
+  <div class="container">
+    <div class="filters-row" data-tabs="#courseGrid">
+      <button class="filter-tab active" data-tab="tous">Tous</button>
+      <button class="filter-tab" data-tab="fondements">Fondements de l'IA</button>
+      <button class="filter-tab" data-tab="generative">IA générative</button>
+      <button class="filter-tab" data-tab="prompt">Prompt Engineering</button>
+      <button class="filter-tab" data-tab="ethique">Éthique et IA</button>
+      <button class="filter-tab" data-tab="conception">Conception pédagogique</button>
+      <button class="filter-tab" data-tab="evaluation">Évaluation assistée par l'IA</button>
+      <button class="filter-tab" data-tab="outils">Outils d'IA</button>
+      <button class="filter-tab" data-tab="developpement">Développement professionnel</button>
+      <button class="filter-tab" data-tab="innovation">Innovation pédagogique</button>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="cat-layout">
+      <div>
+        <div class="course-grid" id="courseGrid">
+      <article class="course-card card" data-cat="fondements" data-searchable="comprendre l'ia au service de l'éducation et de la formation fondements de l'ia m. el idrissi débutant">
+        <div class="course-cover"><span>Fondements de l'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.8 · 312 inscrits</span></div>
+          <h3>Comprendre l'IA au service de l'Éducation et de la Formation</h3>
+          <p>Fondements de l'IA, opportunités, limites et implications humaines.</p>
+          <div class="course-meta">
+            <span>8h</span><span>·</span><span>M. El Idrissi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">450 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="ethique" data-searchable="enseigner avec l'éthique et la responsabilité éthique et ia dr. bennani débutant">
+        <div class="course-cover"><span>Éthique et IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.9 · 278 inscrits</span></div>
+          <h3>Enseigner avec l'Éthique et la Responsabilité</h3>
+          <p>Principes éthiques, protection des données, enjeux juridiques et inclusion.</p>
+          <div class="course-meta">
+            <span>7h</span><span>·</span><span>Dr. Bennani</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">450 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="outils" data-searchable="maîtriser les fondamentaux techniques de l'ia outils d'ia mme chraibi intermédiaire">
+        <div class="course-cover"><span>Outils d'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.7 · 301 inscrits</span></div>
+          <h3>Maîtriser les fondamentaux techniques de l'IA</h3>
+          <p>Outils d'IA, Prompt Engineering et analyse critique des réponses générées.</p>
+          <div class="course-meta">
+            <span>10h</span><span>·</span><span>Mme Chraibi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">520 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="conception" data-searchable="intégrer l'ia dans ses pratiques pédagogiques conception pédagogique m. ait ali intermédiaire">
+        <div class="course-cover"><span>Conception pédagogique</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.8 · 265 inscrits</span></div>
+          <h3>Intégrer l'IA dans ses pratiques pédagogiques</h3>
+          <p>Création de ressources, personnalisation et évaluation assistée par l'IA.</p>
+          <div class="course-meta">
+            <span>9h</span><span>·</span><span>M. Ait Ali</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">520 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="developpement" data-searchable="se former en continu à l'ia développement professionnel mme fassi débutant">
+        <div class="course-cover"><span>Développement professionnel</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.6 · 190 inscrits</span></div>
+          <h3>Se former en continu à l'IA</h3>
+          <p>Développement professionnel, auto-évaluation et communautés de pratique.</p>
+          <div class="course-meta">
+            <span>6h</span><span>·</span><span>Mme Fassi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">400 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="prompt" data-searchable="prompt engineering pour les enseignants prompt engineering m. alaoui intermédiaire">
+        <div class="course-cover"><span>Prompt Engineering</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.9 · 340 inscrits</span></div>
+          <h3>Prompt Engineering pour les enseignants</h3>
+          <p>Formuler des consignes précises pour des résultats pédagogiques fiables.</p>
+          <div class="course-meta">
+            <span>8h</span><span>·</span><span>M. Alaoui</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">480 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="generative" data-searchable="chatgpt en pédagogie ia générative mme berrada débutant">
+        <div class="course-cover"><span>IA générative</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.7 · 410 inscrits</span></div>
+          <h3>ChatGPT en pédagogie</h3>
+          <p>Utiliser ChatGPT comme assistant pédagogique au quotidien.</p>
+          <div class="course-meta">
+            <span>6h</span><span>·</span><span>Mme Berrada</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">400 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="evaluation" data-searchable="concevoir des évaluations avec l'ia évaluation assistée par l'ia dr. tazi intermédiaire">
+        <div class="course-cover"><span>Évaluation assistée par l'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.6 · 220 inscrits</span></div>
+          <h3>Concevoir des évaluations avec l'IA</h3>
+          <p>Construire des grilles et sujets d'évaluation assistés par l'IA.</p>
+          <div class="course-meta">
+            <span>7h</span><span>·</span><span>Dr. Tazi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">480 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="conception" data-searchable="créer des ressources pédagogiques avec l'ia conception pédagogique m. zahiri intermédiaire">
+        <div class="course-cover"><span>Conception pédagogique</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.8 · 255 inscrits</span></div>
+          <h3>Créer des ressources pédagogiques avec l'IA</h3>
+          <p>Générer supports de cours, fiches et exercices avec l'IA.</p>
+          <div class="course-meta">
+            <span>8h</span><span>·</span><span>M. Zahiri</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">480 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="conception" data-searchable="personnaliser les apprentissages grâce à l'ia conception pédagogique mme sabri avancé">
+        <div class="course-cover"><span>Conception pédagogique</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Avancé</span><span class="course-rating">★ 4.7 · 198 inscrits</span></div>
+          <h3>Personnaliser les apprentissages grâce à l'IA</h3>
+          <p>Adapter les parcours d'apprentissage au profil de chaque élève.</p>
+          <div class="course-meta">
+            <span>9h</span><span>·</span><span>Mme Sabri</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">550 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="generative" data-searchable="ia générative pour les enseignants ia générative m. amrani intermédiaire">
+        <div class="course-cover"><span>IA générative</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.8 · 289 inscrits</span></div>
+          <h3>IA générative pour les enseignants</h3>
+          <p>Panorama des IA génératives et de leurs usages en classe.</p>
+          <div class="course-meta">
+            <span>8h</span><span>·</span><span>M. Amrani</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">480 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="outils" data-searchable="automatiser les tâches pédagogiques outils d'ia mme ouahbi débutant">
+        <div class="course-cover"><span>Outils d'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.5 · 176 inscrits</span></div>
+          <h3>Automatiser les tâches pédagogiques</h3>
+          <p>Gagner du temps sur les tâches administratives et répétitives.</p>
+          <div class="course-meta">
+            <span>5h</span><span>·</span><span>Mme Ouahbi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">380 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="evaluation" data-searchable="analyse des apprentissages par l'ia évaluation assistée par l'ia dr. karimi avancé">
+        <div class="course-cover"><span>Évaluation assistée par l'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Avancé</span><span class="course-rating">★ 4.7 · 150 inscrits</span></div>
+          <h3>Analyse des apprentissages par l'IA</h3>
+          <p>Exploiter les données d'apprentissage pour ajuster sa pédagogie.</p>
+          <div class="course-meta">
+            <span>9h</span><span>·</span><span>Dr. Karimi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">550 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="outils" data-searchable="créer des vidéos pédagogiques avec l'ia outils d'ia m. belhaj intermédiaire">
+        <div class="course-cover"><span>Outils d'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.6 · 205 inscrits</span></div>
+          <h3>Créer des vidéos pédagogiques avec l'IA</h3>
+          <p>Produire des capsules vidéo avec des outils d'IA générative.</p>
+          <div class="course-meta">
+            <span>7h</span><span>·</span><span>M. Belhaj</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">450 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="outils" data-searchable="créer des présentations interactives avec l'ia outils d'ia mme rachidi débutant">
+        <div class="course-cover"><span>Outils d'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.6 · 233 inscrits</span></div>
+          <h3>Créer des présentations interactives avec l'IA</h3>
+          <p>Concevoir des supports de présentation dynamiques assistés par l'IA.</p>
+          <div class="course-meta">
+            <span>5h</span><span>·</span><span>Mme Rachidi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">380 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="evaluation" data-searchable="créer des quiz intelligents évaluation assistée par l'ia m. naciri débutant">
+        <div class="course-cover"><span>Évaluation assistée par l'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.7 · 260 inscrits</span></div>
+          <h3>Créer des quiz intelligents</h3>
+          <p>Générer des quiz adaptatifs pour évaluer en continu.</p>
+          <div class="course-meta">
+            <span>5h</span><span>·</span><span>M. Naciri</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">380 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="ethique" data-searchable="ia et inclusion scolaire éthique et ia mme idrissi intermédiaire">
+        <div class="course-cover"><span>Éthique et IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.9 · 167 inscrits</span></div>
+          <h3>IA et inclusion scolaire</h3>
+          <p>Utiliser l'IA pour mieux accompagner les élèves à besoins spécifiques.</p>
+          <div class="course-meta">
+            <span>7h</span><span>·</span><span>Mme Idrissi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">480 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="ethique" data-searchable="éthique, droit et protection des données éthique et ia dr. cherkaoui avancé">
+        <div class="course-cover"><span>Éthique et IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Avancé</span><span class="course-rating">★ 4.8 · 142 inscrits</span></div>
+          <h3>Éthique, droit et protection des données</h3>
+          <p>Cadre juridique marocain et international sur les données éducatives.</p>
+          <div class="course-meta">
+            <span>8h</span><span>·</span><span>Dr. Cherkaoui</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">520 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="outils" data-searchable="outils numériques pour l'enseignement outils d'ia mme lahlou débutant">
+        <div class="course-cover"><span>Outils d'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.5 · 310 inscrits</span></div>
+          <h3>Outils numériques pour l'enseignement</h3>
+          <p>Panorama des outils numériques complémentaires à l'IA.</p>
+          <div class="course-meta">
+            <span>6h</span><span>·</span><span>Mme Lahlou</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">400 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="innovation" data-searchable="innovation pédagogique avec l'ia innovation pédagogique m. squalli avancé">
+        <div class="course-cover"><span>Innovation pédagogique</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Avancé</span><span class="course-rating">★ 4.8 · 178 inscrits</span></div>
+          <h3>Innovation pédagogique avec l'IA</h3>
+          <p>Explorer de nouvelles pratiques d'enseignement à l'ère de l'IA.</p>
+          <div class="course-meta">
+            <span>9h</span><span>·</span><span>M. Squalli</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">550 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="fondements" data-searchable="littératie en intelligence artificielle fondements de l'ia mme toumi débutant">
+        <div class="course-cover"><span>Fondements de l'IA</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Débutant</span><span class="course-rating">★ 4.7 · 296 inscrits</span></div>
+          <h3>Littératie en intelligence artificielle</h3>
+          <p>Développer une culture générale solide de l'intelligence artificielle.</p>
+          <div class="course-meta">
+            <span>6h</span><span>·</span><span>Mme Toumi</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">400 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+      <article class="course-card card" data-cat="developpement" data-searchable="développement professionnel assisté par l'ia développement professionnel m. ghali intermédiaire">
+        <div class="course-cover"><span>Développement professionnel</span></div>
+        <div class="course-body">
+          <div class="course-meta-top"><span class="pill">Intermédiaire</span><span class="course-rating">★ 4.6 · 164 inscrits</span></div>
+          <h3>Développement professionnel assisté par l'IA</h3>
+          <p>Construire son propre plan de développement professionnel avec l'IA.</p>
+          <div class="course-meta">
+            <span>7h</span><span>·</span><span>M. Ghali</span><span>·</span><span>Attestation</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">480 MAD</span>
+            <a href="connexion.html" class="btn btn-ghost btn-sm">Découvrir le MOOC</a>
+          </div>
+        </div>
+      </article>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="side-card card reveal">
+          <h4>Informations pratiques</h4>
+          <ul class="side-list">
+            <li><span>Formations</span><span>+20 MOOCs</span></li>
+            <li><span>Langue</span><span>Français</span></li>
+            <li><span>Modalité</span><span>100 % en ligne</span></li>
+            <li><span>Attestation</span><span>Professionnelle</span></li>
+            <li><span>Accès</span><span>À vie</span></li>
+            <li><span>Contenus</span><span>Mis à jour régulièrement</span></li>
+            <li><span>Support</span><span>Pédagogique</span></li>
+          </ul>
+        </div>
+        <div class="side-card card cta-side reveal">
+          <h4>Prêt à développer vos compétences ?</h4>
+          <p style="font-size:.85rem; color:var(--ink-soft); margin-bottom:16px;">Rejoignez les enseignants et formateurs qui se forment déjà à l'IA avec MOOCInnova.</p>
+          <a href="connexion.html" class="btn btn-gold btn-block">S'inscrire maintenant</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--paper); border-top:1px solid var(--stone-200);">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pourquoi choisir MOOCInnova IA ?</p>
+      <h2>Une formation continue pensée pour les professionnels de l'éducation</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card card reveal"><h4>Formations conçues par des experts</h4><p>Chercheurs et praticiens de l'éducation et de l'IA.</p></div>
+      <div class="why-card card reveal"><h4>Contenus actualisés</h4><p>Mis à jour selon les évolutions de l'intelligence artificielle.</p></div>
+      <div class="why-card card reveal"><h4>Approche par compétences</h4><p>Chaque chapitre développe une compétence précise et évaluable.</p></div>
+      <div class="why-card card reveal"><h4>Certification professionnelle</h4><p>Une attestation reconnue à chaque parcours validé.</p></div>
+      <div class="why-card card reveal"><h4>Accompagnement pédagogique</h4><p>Un support disponible tout au long de la formation.</p></div>
+      <div class="why-card card reveal"><h4>Accès flexible 24h/24</h4><p>Étudiez à votre rythme, où que vous soyez.</p></div>
+      <div class="why-card card reveal"><h4>Communauté professionnelle</h4><p>Échangez avec d'autres enseignants et formateurs.</p></div>
+      <div class="why-card card reveal"><h4>Accès à vie</h4><p>Revenez sur vos contenus aussi souvent que nécessaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px;">
+  <div class="container">
+    <div class="cta-final reveal">
+      <h2>Prêt à explorer le catalogue complet ?</h2>
+      <p>Créez votre compte gratuitement et accédez à l'ensemble des MOOCs MOOCInnova IA.</p>
+      <div class="cta-actions">
+        <a href="connexion.html" class="btn btn-gold">Créer un compte</a>
+        <a href="#courseGrid" class="btn btn-outline-dark">Voir le catalogue complet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="equipe">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="MOOCInnova IA" style="filter:brightness(0) invert(1);">
+        <p>Plateforme de MOOCs payants et certifiants dédiée à l'intégration éthique de l'intelligence artificielle dans l'éducation et la formation.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>MOOCs</h4>
+        <ul>
+          <li><a href="catalogue.html">Comprendre l'IA en Éducation</a></li>
+          <li><a href="catalogue.html">Éthique et Responsabilité</a></li>
+          <li><a href="catalogue.html">Prompt Engineering</a></li>
+          <li><a href="catalogue.html">Évaluation assistée par l'IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plateforme</h4>
+        <ul>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="aide.html">Aide & FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="contact.html">Confidentialité</a></li>
+          <li><a href="contact.html">CGU</a></li>
+          <li><a href="contact.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MOOCInnova IA · Tous droits réservés</span>
+      <span>moocinnovaia@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

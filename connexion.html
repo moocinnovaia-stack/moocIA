@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se connecter — MOOCInnova IA</title>
+<meta name="description" content="Connectez-vous à votre espace MOOCInnova IA ou créez un compte pour accéder aux MOOCs certifiants sur l'intelligence artificielle en éducation.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body{ background:var(--paper); }
+  .auth-wrap{ min-height:100vh; display:grid; grid-template-columns:1.05fr 1fr; }
+  .auth-side{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(199,162,82,.14) 0, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(199,162,82,.1) 0, transparent 45%),
+      linear-gradient(160deg, var(--green-900), #081F17);
+    color:#fff; padding:56px; display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .auth-side::before{
+    content:""; position:absolute; inset:0; opacity:.35; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  .auth-side > *{ position:relative; z-index:1; }
+  .auth-logo{ height:100px; filter:brightness(0) invert(1); }
+  .auth-kicker{ font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; color:var(--gold-300); margin-top:40px; }
+  .auth-title{ color:#fff; font-size:clamp(1.7rem,2.6vw,2.3rem); margin-top:16px; line-height:1.2; }
+  .auth-title .gold{ color:var(--gold-300); }
+  .auth-text{ color:rgba(255,255,255,.72); margin-top:18px; max-width:440px; font-size:.95rem; }
+  .auth-badges{ display:flex; gap:12px; flex-wrap:wrap; margin-top:40px; }
+  .auth-badges .pill{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.2); color:#fff; }
+
+  .auth-form-wrap{ display:flex; align-items:center; justify-content:center; padding:56px 40px; }
+  .auth-card{ width:100%; max-width:420px; }
+  .auth-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:.86rem; }
+  .auth-top a{ color:var(--green-800); font-weight:600; }
+  .auth-card h2{ font-size:1.5rem; margin-bottom:6px; }
+  .auth-card > p{ color:var(--ink-soft); font-size:.9rem; margin-bottom:26px; }
+  .auth-field{ margin-bottom:16px; display:flex; flex-direction:column; gap:6px; }
+  .auth-field label{ font-size:.82rem; font-weight:600; color:var(--green-900); }
+  .auth-field input{
+    border:1px solid var(--stone-200); border-radius:100px; padding:13px 18px;
+    font-family:var(--body); font-size:.92rem; background:var(--cream);
+  }
+  .auth-field input:focus{ outline:2px solid var(--gold-500); background:#fff; }
+  .auth-row{ display:flex; justify-content:space-between; align-items:center; font-size:.84rem; margin-bottom:22px; color:var(--ink-soft); }
+  .auth-row a{ color:var(--green-700); font-weight:600; }
+  .divider{ display:flex; align-items:center; gap:12px; margin:24px 0; color:var(--ink-soft); font-size:.8rem; }
+  .divider::before, .divider::after{ content:""; flex:1; height:1px; background:var(--stone-200); }
+  .oauth-row{ display:flex; gap:12px; }
+  .oauth-btn{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid var(--stone-200); border-radius:100px; padding:12px; font-size:.86rem; font-weight:600; color:var(--ink);
+    transition:.2s;
+  }
+  .oauth-btn:hover{ border-color:var(--green-700); background:var(--cream); }
+  .secure-note{ font-size:.78rem; color:var(--ink-soft); text-align:center; margin-top:26px; }
+
+  @media (max-width: 900px){
+    .auth-wrap{ grid-template-columns:1fr; }
+    .auth-side{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-side">
+    <div>
+      <a href="index.html"><img src="assets/logo.png" alt="MOOCInnova IA" class="auth-logo"></a>
+      <p class="auth-kicker">COMMENCEZ À ENSEIGNER AVEC L'INTELLIGENCE ARTIFICIELLE</p>
+      <h2 class="auth-title">Bienvenue sur la plateforme <span class="gold">MOOCInnova IA</span></h2>
+      <p class="auth-text">Accédez à une plateforme professionnelle de MOOCs payants et certifiants, spécialement conçue pour accompagner les enseignants et les formateurs dans l'intégration pédagogique, éthique et responsable de l'intelligence artificielle. Apprenez à votre rythme grâce à des formations 100 % en ligne dispensées par des experts.</p>
+    </div>
+    <div class="auth-badges">
+      <span class="pill">+20 MOOCs disponibles</span>
+      <span class="pill">Attestation professionnelle</span>
+      <span class="pill">100 % en ligne</span>
+      <span class="pill">Accès à vie</span>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <div class="auth-top">
+        <a href="index.html">← Retour à l'accueil</a>
+        <span>Première visite ? <a href="#">Créer un compte</a></span>
+      </div>
+      <h2>Se connecter</h2>
+      <p>Accédez à votre espace personnel MOOCInnova IA.</p>
+      <form onsubmit="event.preventDefault(); alert('Ceci est un prototype — la connexion n\'est pas encore connectée à un serveur.');">
+        <div class="auth-field">
+          <label for="login-email">Adresse e-mail</label>
+          <input id="login-email" type="email" placeholder="vous@exemple.com" required>
+        </div>
+        <div class="auth-field">
+          <label for="login-pass">Mot de passe</label>
+          <input id="login-pass" type="password" placeholder="••••••••" required>
+        </div>
+        <div class="auth-row">
+          <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" style="accent-color:var(--green-700);"> Se souvenir de moi</label>
+          <a href="#">Mot de passe oublié ?</a>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Se connecter</button>
+      </form>
+
+      <div class="divider">ou continuer avec</div>
+      <div class="oauth-row">
+        <a href="#" class="oauth-btn">G  Google</a>
+        <a href="#" class="oauth-btn">⊞  Microsoft</a>
+      </div>
+
+      <p class="secure-note">🔒 Vos données sont protégées et sécurisées conformément aux normes de protection des données.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

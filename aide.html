@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide & FAQ — MOOCInnova IA</title>
+<meta name="description" content="Trouvez des réponses à vos questions sur l'inscription, le paiement, les attestations et l'utilisation de MOOCInnova IA.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero-aide{ background:radial-gradient(120% 140% at 85% -10%, #163F30 0%, var(--green-900) 55%, #081F17 100%); color:#fff; padding:56px 0 44px; }
+  .hero-aide h1{ color:#fff; font-size:clamp(1.9rem,3.2vw,2.6rem); margin-top:14px; }
+  .hero-aide p.lead{ color:rgba(255,255,255,.75); max-width:600px; margin-top:12px; }
+  .aide-search{ display:flex; gap:10px; margin-top:26px; max-width:600px; }
+  .aide-search input{ flex:1; border:none; border-radius:100px; padding:15px 20px; font-family:var(--body); background:#fff; }
+
+  .aide-tabs{ display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .aide-layout{ display:grid; grid-template-columns:1.6fr 1fr; gap:36px; align-items:start; }
+
+  .accordion-item{ border:1px solid var(--stone-200); border-radius:var(--radius-md); margin-bottom:14px; overflow:hidden; background:var(--paper); }
+  .accordion-trigger{
+    width:100%; text-align:left; background:none; border:none; padding:20px 22px;
+    display:flex; justify-content:space-between; align-items:center; font-weight:600; color:var(--green-900); font-size:.95rem;
+  }
+  .accordion-trigger::after{ content:"+"; font-size:1.2rem; color:var(--gold-500); transition:transform .3s; }
+  .accordion-item.open .accordion-trigger::after{ transform:rotate(45deg); }
+  .accordion-panel{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); padding:0 22px; }
+  .accordion-item.open .accordion-panel{ max-height:300px; padding-bottom:22px; }
+  .accordion-panel p{ font-size:.88rem; color:var(--ink-soft); }
+
+  .side-stack{ display:flex; flex-direction:column; gap:20px; position:sticky; top:110px; }
+  .side-card{ padding:26px; }
+  .side-card h4{ font-size:.98rem; margin-bottom:16px; }
+  .quick-steps li{ display:flex; align-items:center; gap:12px; font-size:.86rem; padding:9px 0; color:var(--ink-soft); }
+  .quick-steps .qs-num{ width:26px; height:26px; border-radius:50%; background:var(--gold-100); color:var(--green-800); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:.74rem; flex-shrink:0; }
+  .status-card{ display:flex; align-items:center; gap:10px; }
+  .status-dot{ width:10px; height:10px; border-radius:50%; background:#3E9A63; box-shadow:0 0 0 4px rgba(62,154,99,.18); }
+
+  @media (max-width: 980px){ .aide-layout{ grid-template-columns:1fr; } .side-stack{ position:static; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="MOOCInnova IA"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="contact.html#equipe">Équipe du projet</a>
+      <a href="contact.html">Contact</a>
+      <a href="aide.html" class="active">Aide</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-outline-dark btn-sm">Confidentialité · CGU</a>
+      <a href="connexion.html" class="btn btn-gold btn-sm">Se connecter</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero-aide">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--gold-300);">Centre d'aide</p>
+    <h1>Comment pouvons-nous vous aider ?</h1>
+    <p class="lead">Trouvez rapidement des réponses à vos questions concernant les MOOCs, votre inscription, les paiements, les attestations et l'utilisation de la plateforme MOOCInnova IA.</p>
+    <form class="aide-search" onsubmit="event.preventDefault();">
+      <input type="search" placeholder="Rechercher une question…" data-search="#faqList">
+      <button type="submit" class="btn btn-gold">Rechercher</button>
+    </form>
+    <div class="aide-tabs" data-tabs="#faqList">
+      <button class="filter-tab active" data-tab="tous" style="border-color:rgba(255,255,255,.3); color:#365856;"">Toutes les questions</button>
+      <button class="filter-tab" data-tab="compte" style="border-color:rgba(255,255,255,.3); color:#365856;"">Compte & inscription</button>
+      <button class="filter-tab" data-tab="moocs" style="border-color:rgba(255,255,255,.3); color:#365856;"">MOOCs</button>
+      <button class="filter-tab" data-tab="paiement" style="border-color:rgba(255,255,255,.3); color:#365856;"">Paiement</button>
+      <button class="filter-tab" data-tab="attestations" style="border-color:rgba(255,255,255,.3); color:#365856;"">Attestations</button>
+      <button class="filter-tab" data-tab="technique" style="border-color:rgba(255,255,255,.3); color:#365856;"">Assistance technique</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="aide-layout">
+      <div class="accordion" id="faqList">
+        <div class="accordion-item open" data-cat="compte" data-searchable="créer un compte inscription">
+          <button class="accordion-trigger">Comment créer un compte sur MOOCInnova IA ?</button>
+          <div class="accordion-panel"><p>Cliquez sur « Se connecter » puis sur « Créer un compte ». Renseignez votre adresse e-mail professionnelle ou académique et suivez les étapes d'inscription — cela prend environ deux minutes.</p></div>
+        </div>
+        <div class="accordion-item" data-cat="moocs" data-searchable="inscription à un mooc choisir formation">
+          <button class="accordion-trigger">Comment m'inscrire à un MOOC ?</button>
+          <div class="accordion-panel"><p>Parcourez le catalogue, choisissez la formation qui correspond à vos besoins, puis suivez le processus de paiement pour valider votre inscription et démarrer immédiatement.</p></div>
+        </div>
+        <div class="accordion-item" data-cat="paiement" data-searchable="paiement moyens de paiement">
+          <button class="accordion-trigger">Comment effectuer le paiement d'un MOOC ?</button>
+          <div class="accordion-panel"><p>Le paiement s'effectue en ligne au moment de l'inscription, par carte bancaire ou par les moyens de paiement locaux disponibles sur la plateforme.</p></div>
+        </div>
+        <div class="accordion-item" data-cat="moocs" data-searchable="accès aux cours rythme">
+          <button class="accordion-trigger">Comment accéder à mes cours ?</button>
+          <div class="accordion-panel"><p>Une fois inscrit, vos MOOCs sont disponibles depuis votre espace personnel, accessible 24h/24 et 7j/7, à votre propre rythme.</p></div>
+        </div>
+        <div class="accordion-item" data-cat="attestations" data-searchable="attestation certification">
+          <button class="accordion-trigger">Comment obtenir mon attestation ?</button>
+          <div class="accordion-panel"><p>Votre attestation professionnelle MOOCInnova IA est délivrée automatiquement après validation de l'ensemble des évaluations du parcours.</p></div>
+        </div>
+        <div class="accordion-item" data-cat="technique" data-searchable="problème technique bug">
+          <button class="accordion-trigger">Que faire en cas de problème technique ?</button>
+          <div class="accordion-panel"><p>Contactez notre support à moocinnovaia@gmail.com en décrivant le problème rencontré ; notre équipe vous répond sous 24 à 48 heures.</p></div>
+        </div>
+        <div class="accordion-item" data-cat="paiement" data-searchable="remboursement politique">
+          <button class="accordion-trigger">Quelle est la politique de remboursement ?</button>
+          <div class="accordion-panel"><p>Un remboursement peut être demandé sous conditions dans les jours suivant l'inscription, si le contenu du MOOC n'a pas encore été entamé. Contactez notre équipe pour toute demande.</p></div>
+        </div>
+      </div>
+
+      <aside class="side-stack">
+        <div class="side-card card reveal">
+          <h4>Démarrage rapide</h4>
+          <ul class="quick-steps">
+            <li><span class="qs-num">1</span> Créer un compte</li>
+            <li><span class="qs-num">2</span> Choisir un MOOC</li>
+            <li><span class="qs-num">3</span> Effectuer le paiement</li>
+            <li><span class="qs-num">4</span> Commencer la formation</li>
+            <li><span class="qs-num">5</span> Obtenir son attestation</li>
+          </ul>
+        </div>
+        <div class="side-card card reveal">
+          <h4>Besoin d'aide ?</h4>
+          <p style="font-size:.86rem; color:var(--ink-soft); margin-bottom:16px;">moocinnovaia@gmail.com</p>
+          <a href="contact.html" class="btn btn-gold btn-block">Nous contacter</a>
+        </div>
+        <div class="side-card card reveal status-card">
+          <span class="status-dot"></span>
+          <span style="font-size:.88rem; font-weight:600; color:var(--green-900);">Plateforme en ligne</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="MOOCInnova IA" style="filter:brightness(0) invert(1);">
+        <p>Plateforme de MOOCs payants et certifiants dédiée à l'intégration éthique de l'intelligence artificielle dans l'éducation et la formation.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>MOOCs</h4>
+        <ul>
+          <li><a href="catalogue.html">Comprendre l'IA en Éducation</a></li>
+          <li><a href="catalogue.html">Éthique et Responsabilité</a></li>
+          <li><a href="catalogue.html">Prompt Engineering</a></li>
+          <li><a href="catalogue.html">Évaluation assistée par l'IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plateforme</h4>
+        <ul>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="aide.html">Aide & FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="contact.html">Confidentialité</a></li>
+          <li><a href="contact.html">CGU</a></li>
+          <li><a href="contact.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MOOCInnova IA · Tous droits réservés</span>
+      <span>moocinnovaia@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

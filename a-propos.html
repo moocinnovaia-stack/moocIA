@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — MOOCInnova IA</title>
+<meta name="description" content="MOOCInnova IA.
+
+la plateforme de référence pour intégrer l'intelligence artificielle dans l'éducation et la formation.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero-ap{
+    background:radial-gradient(120% 140% at 85% -10%, #163F30 0%, var(--green-900) 55%, #081F17 100%);
+    color:#fff; padding:64px 0 96px;
+  }
+  .hero-ap-grid{ display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center; }
+  .hero-ap h1{ color:#fff; font-size:clamp(1.9rem,3.4vw,2.7rem); margin-top:16px; line-height:1.18; }
+  .hero-ap p.lead{ color:rgba(255,255,255,.75); margin-top:18px; font-size:1.02rem; }
+  .info-card{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:var(--radius-lg); padding:30px; }
+  .info-row{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.1); font-size:.9rem; }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row span:first-child{ color:rgba(255,255,255,.55); }
+  .info-row span:last-child{ font-weight:600; text-align:right; }
+
+  .values-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .value-card{ padding:26px; }
+  .value-card .v-icon{ width:44px; height:44px; border-radius:12px; background:var(--gold-100); color:var(--green-800); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-size:1.1rem; }
+  .value-card h4{ margin-top:16px; font-size:1rem; }
+  .value-card p{ font-size:.86rem; color:var(--ink-soft); margin-top:8px; }
+  @media (max-width: 900px){ .values-grid{ grid-template-columns:1fr 1fr; } .hero-ap-grid{ grid-template-columns:1fr; } }
+  @media (max-width: 560px){ .values-grid{ grid-template-columns:1fr; } }
+
+  .figures-band{ background:var(--green-800); border-radius:var(--radius-lg); padding:56px 40px; color:#fff; }
+  .figures-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; text-align:center; }
+  .figures-grid .stat-num{ color:var(--gold-300); }
+  .figures-grid .stat-label{ color:rgba(255,255,255,.62); }
+  @media (max-width: 860px){ .figures-grid{ grid-template-columns:1fr 1fr; } }
+
+  .benefits-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .benefit-item{ display:flex; gap:16px; padding:22px; }
+  .benefit-num{ font-family:var(--mono); color:var(--gold-500); font-weight:500; }
+  @media (max-width: 760px){ .benefits-grid{ grid-template-columns:1fr; } }
+
+  .catalog-mini{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .catalog-mini .chapter-card{ padding:20px; }
+  @media (max-width: 1080px){ .catalog-mini{ grid-template-columns:repeat(2,1fr);} }
+  @media (max-width: 560px){ .catalog-mini{ grid-template-columns:1fr; } }
+
+  .cta-final{ background:var(--gold-100); border:1px solid var(--gold-300); border-radius:var(--radius-lg); padding:56px 48px; text-align:center; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; margin-top:26px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="MOOCInnova IA"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html" class="active">À propos</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="contact.html#equipe">Équipe du projet</a>
+      <a href="contact.html">Contact</a>
+      <a href="aide.html">Aide</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-outline-dark btn-sm">Confidentialité · CGU</a>
+      <a href="connexion.html" class="btn btn-gold btn-sm">Se connecter</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero-ap">
+  <div class="container hero-ap-grid">
+    <div class="reveal in">
+      <p class="eyebrow">À propos de MOOCInnova IA</p>
+      <h1>MOOCInnova IA, la plateforme de référence pour intégrer l'Intelligence Artificielle dans l'Éducation et la Formation.</h1>
+      <p class="lead">Notre mission est d'accompagner les enseignants et les formateurs dans l'acquisition de compétences en intelligence artificielle, afin d'améliorer leurs pratiques pédagogiques, de favoriser l'innovation éducative et de promouvoir un usage éthique, responsable et inclusif des technologies d'IA.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-row"><span>Plateforme</span><span>MOOCInnova IA</span></div>
+      <div class="info-row"><span>Type de formation</span><span>MOOCs payants et certifiants</span></div>
+      <div class="info-row"><span>Catalogue</span><span>+20 MOOCs spécialisés</span></div>
+      <div class="info-row"><span>Modalité</span><span>100 % en ligne</span></div>
+      <div class="info-row"><span>Public cible</span><span>Enseignants et formateurs</span></div>
+      <div class="info-row"><span>Disponibilité</span><span>24h/24 et 7j/7</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Notre mission</p>
+      <h2>Démocratiser l'intégration pédagogique de l'intelligence artificielle</h2>
+      <p>Des formations de haute qualité, conçues selon les standards internationaux et adaptées aux besoins réels des enseignants et des formateurs.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card card reveal"><div class="v-icon">Ex</div><h4>Excellence académique</h4><p>Des contenus rigoureux, conçus et validés par des experts.</p></div>
+      <div class="value-card card reveal"><div class="v-icon">In</div><h4>Innovation pédagogique</h4><p>Des méthodes actives inspirées des meilleures pratiques internationales.</p></div>
+      <div class="value-card card reveal"><div class="v-icon">Ét</div><h4>Éthique et responsabilité</h4><p>Un usage de l'IA encadré, transparent et respectueux des données.</p></div>
+      <div class="value-card card reveal"><div class="v-icon">In</div><h4>Inclusion</h4><p>Des parcours accessibles à tous les profils d'enseignants et de formateurs.</p></div>
+      <div class="value-card card reveal"><div class="v-icon">Dé</div><h4>Développement professionnel continu</h4><p>Une montée en compétence progressive, tout au long de la carrière.</p></div>
+      <div class="value-card card reveal"><div class="v-icon">Qu</div><h4>Qualité certifiée</h4><p>Des attestations professionnelles reconnues et valorisées.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="figures-band reveal">
+      <p class="eyebrow" style="color:var(--gold-300);">MOOCInnova IA en quelques chiffres</p>
+      <div class="figures-grid mt-24">
+        <div><div class="stat-num" data-count="20" data-suffix="+">0</div><div class="stat-label">MOOCs spécialisés</div></div>
+        <div><div class="stat-num" data-count="300" data-suffix="+">0</div><div class="stat-label">Heures de formation</div></div>
+        <div><div class="stat-num" data-count="100" data-suffix="%">0%</div><div class="stat-label">En ligne</div></div>
+        <div><div class="stat-num" data-count="95" data-suffix="%">0%</div><div class="stat-label">Satisfaction</div></div>
+        <div><div class="stat-num" data-count="5000" data-suffix="+">0</div><div class="stat-label">Enseignants et formateurs inscrits</div></div>
+        <div><div class="stat-num" style="font-family:var(--display); font-size:1.4rem;">Accès à vie</div><div class="stat-label">Sans limite de temps</div></div>
+        <div><div class="stat-num" style="font-family:var(--display); font-size:1.4rem;">Certifiantes</div><div class="stat-label">Attestations professionnelles</div></div>
+        <div><div class="stat-num" style="font-family:var(--display); font-size:1.4rem;">Support</div><div class="stat-label">Accompagnement continu</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Ce que MOOCInnova IA vous apporte</p>
+      <h2>Des compétences directement applicables en classe</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-item card reveal"><div class="benefit-num">01</div><div><h4>Comprendre les fondements de l'IA</h4><p style="font-size:.86rem; color:var(--ink-soft); margin-top:6px;">Un socle de connaissances solide, sans jargon inutile.</p></div></div>
+      <div class="benefit-item card reveal"><div class="benefit-num">02</div><div><h4>Adopter un usage éthique et responsable</h4><p style="font-size:.86rem; color:var(--ink-soft); margin-top:6px;">Protection des données et respect des apprenants.</p></div></div>
+      <div class="benefit-item card reveal"><div class="benefit-num">03</div><div><h4>Maîtriser les outils d'IA et le Prompt Engineering</h4><p style="font-size:.86rem; color:var(--ink-soft); margin-top:6px;">Des compétences techniques directement transférables.</p></div></div>
+      <div class="benefit-item card reveal"><div class="benefit-num">04</div><div><h4>Intégrer l'IA dans la conception pédagogique</h4><p style="font-size:.86rem; color:var(--ink-soft); margin-top:6px;">Concevoir des séquences enrichies par l'IA.</p></div></div>
+      <div class="benefit-item card reveal"><div class="benefit-num">05</div><div><h4>Personnaliser les pratiques d'enseignement</h4><p style="font-size:.86rem; color:var(--ink-soft); margin-top:6px;">Adapter le rythme et le contenu à chaque apprenant.</p></div></div>
+      <div class="benefit-item card reveal"><div class="benefit-num">06</div><div><h4>Améliorer l'évaluation grâce à l'IA</h4><p style="font-size:.86rem; color:var(--ink-soft); margin-top:6px;">Des évaluations plus fines et plus justes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Notre catalogue de formations</p>
+      <h2>Le parcours « Intelligence Artificielle en Éducation »</h2>
+      <p>Ces cinq chapitres font partie d'un catalogue de plus de 20 MOOCs spécialisés couvrant l'IA générative, le Prompt Engineering, l'évaluation assistée par l'IA, la conception pédagogique et l'innovation.</p>
+    </div>
+    <div class="catalog-mini">
+      <div class="chapter-card card reveal"><div class="chapter-num" style="width:36px;height:36px;font-size:.85rem;">01</div><h3 style="font-size:.95rem; margin-top:10px;">Comprendre l'IA au service de l'Éducation</h3><p style="font-size:.82rem; color:var(--ink-soft); margin-top:6px;">Compétence : analyser les enjeux de l'IA en contexte éducatif.</p></div>
+      <div class="chapter-card card reveal"><div class="chapter-num" style="width:36px;height:36px;font-size:.85rem;">02</div><h3 style="font-size:.95rem; margin-top:10px;">Enseigner avec l'Éthique et la Responsabilité</h3><p style="font-size:.82rem; color:var(--ink-soft); margin-top:6px;">Compétence : appliquer un cadre éthique et juridique.</p></div>
+      <div class="chapter-card card reveal"><div class="chapter-num" style="width:36px;height:36px;font-size:.85rem;">03</div><h3 style="font-size:.95rem; margin-top:10px;">Maîtriser les fondamentaux techniques de l'IA</h3><p style="font-size:.82rem; color:var(--ink-soft); margin-top:6px;">Compétence : utiliser les outils d'IA et le Prompt Engineering.</p></div>
+      <div class="chapter-card card reveal"><div class="chapter-num" style="width:36px;height:36px;font-size:.85rem;">04</div><h3 style="font-size:.95rem; margin-top:10px;">Intégrer l'IA dans ses pratiques pédagogiques</h3><p style="font-size:.82rem; color:var(--ink-soft); margin-top:6px;">Compétence : concevoir des ressources assistées par l'IA.</p></div>
+      <div class="chapter-card card reveal"><div class="chapter-num" style="width:36px;height:36px;font-size:.85rem;">05</div><h3 style="font-size:.95rem; margin-top:10px;">Se former en continu à l'IA</h3><p style="font-size:.82rem; color:var(--ink-soft); margin-top:6px;">Compétence : s'inscrire dans une dynamique d'apprentissage continu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-final reveal">
+      <h2>Rejoignez MOOCInnova IA</h2>
+      <p>Développez les compétences indispensables pour enseigner à l'ère de l'intelligence artificielle.</p>
+      <div class="cta-actions">
+        <a href="connexion.html" class="btn btn-gold">S'inscrire maintenant</a>
+        <a href="catalogue.html" class="btn btn-outline-dark">Découvrir le catalogue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="equipe">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="MOOCInnova IA" style="filter:brightness(0) invert(1);">
+        <p>Plateforme de MOOCs payants et certifiants dédiée à l'intégration éthique de l'intelligence artificielle dans l'éducation et la formation.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>MOOCs</h4>
+        <ul>
+          <li><a href="catalogue.html">Comprendre l'IA en Éducation</a></li>
+          <li><a href="catalogue.html">Éthique et Responsabilité</a></li>
+          <li><a href="catalogue.html">Prompt Engineering</a></li>
+          <li><a href="catalogue.html">Évaluation assistée par l'IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Plateforme</h4>
+        <ul>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="aide.html">Aide & FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="contact.html">Confidentialité</a></li>
+          <li><a href="contact.html">CGU</a></li>
+          <li><a href="contact.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MOOCInnova IA · Tous droits réservés</span>
+      <span>moocinnovaia@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
